@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #eddfae;
+  font-family: Roboto;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+}
+
+
+.workspace {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.arrow-button {
+  position: absolute;
+  top: -30px;
+  left: -190px;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out, visibility 0s linear 0.3s;
+
+}
+
+.arrow-button.active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+
+.overview-section {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.overview-section.active {
+  visibility: visible;
+      transition: visibility 0s linear 0.1s;
+
+}
+
+.profile-image-holder {
+  width: 400px;
+}
+.profile-image {
+  width: 100%; /* Responsive width */
+  height: auto; /* Maintains aspect ratio */
+  border-radius: 15px; /* Rounded corners */
+  object-fit: cover; /* Ensures content fills without stretching */
+}
+
+.button-grid {
+  display: grid;
+
+  grid-template-rows: 1fr 100px 1fr;
+  row-gap: 0px;
+
+  /* background-color: lightcoral; */
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.middle-row {
+  display: grid;
+  place-items: center;
+}
+
+.name {
+  margin: 0;
+  padding: 0;
+  font-family: "Arizonia", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 54px;
+}
+
+.top-row,
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  column-gap: 50px;
+  margin-left: 45px;
+}
+.top-row div,
+.bottom-row div {
+  aspect-ratio: 1 / 1;
+  height: 100%;
+  /* background-color: aqua; */
+}
+
+/* Button CSS */
+.button-grid button {
+  border: 0;
+  background-color: #ffe180;
+  color: black;
+  border-radius: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  height: 100%;
+  width: 100%;
+
+  border: 2px solid #111;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 24px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  padding: 0 25px;
+}
+
+.button-grid button:after {
+  background-color: #302322;
+  border-radius: 24px;
+  content: "";
+  display: block;
+  height: 249px;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  top: -2px;
+  transform: translate(8px, 8px);
+  transition: transform 0.2s ease-out;
+  z-index: -1;
+}
+
+.button-grid button:hover:after {
+  transform: translate(0, 1px);
+}
+
+.button-grid button:active {
+  background-color: #fde38e;
+  outline: 0;
+}
+
+.button-grid button:hover {
+  outline: 0;
+}
+
+.projects-button.active {
+}
+
+/* AI Generated code */
+
+.section {
+  display: grid;
+  position: relative;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  background-color: #ffe078;
+  width: 995px;
+  height: 600px;
+  position: fixed;
+  border-radius: 25px;
+  z-index: 10;
+  padding: 40px;
+  overflow-y: auto;
+
+  visibility: hidden;
+  transition: clip-path 0.4s ease-in-out, 
+    visibility 0s linear 0.5s;
+}
+
+.section.active {
+  visibility: visible;
+  transition: clip-path 0.4s ease-in-out; 
+  }
+
+
+.experience-section {
+  clip-path: circle(0% at 50% 30%);
+}
+
+.experience-section.active {
+  clip-path: circle(100% at 50% 30%);
+ 
+}
+
+.projects-section {
+  clip-path: circle(0% at 83% 30%);
+}
+
+.projects-section.active {
+  clip-path: circle(115% at 83% 30%);
+}
+.education-section {
+  clip-path: circle(0% at 60% 70%);
+}
+.education-section.active {
+  clip-path: circle(115% at 60% 70%);
+}
+.skills-section {
+  clip-path: circle(0% at 83% 70%);
+}
+.skills-section.active {
+  clip-path: circle(115% at 83% 70%);
+}
+
+/* AI genereted code  */
+
+.close-button {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  margin-top: 30px;
+  padding: 10px 30px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: 2px solid #111;
+  background-color: #ffe180;
+  cursor: pointer;
+}
+
+
+.experience-section h2 {
+  font-size: 40px;
+}
+
+.experience-section p {
+  font-size: 22px;
+  max-width: 700px;
+  height: 1000px;
+  text-align: center;
+}
+
+
+/* End of AI generated code */
+
+
+/* Timeline anim */
+
+/* general.css or timeline.css */
+
+.projects-section {
+  overflow-y: auto;
+  overflow-x: hidden;
+}

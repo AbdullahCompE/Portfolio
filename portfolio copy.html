@@ -1,0 +1,162 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdullah's Portfolio</title>
+
+    <link rel="stylesheet" href="styles/general.css" />
+    <link rel="stylesheet" href="styles/arrow.css" />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Style+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arizonia&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="workspace active" id="workspace">
+      <div class="arrow-button">
+        <div id="arrow_1" class="arrow-wrapper">
+          <div class="arrow arrow--left">
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overview-section active">
+        <div class="profile-image-holder">
+          <img
+            class="profile-image"
+            src="assets/profile-background.jpeg"
+            alt="profile picture"
+          />
+        </div>
+        <div class="button-grid">
+          <div class="top-row">
+            <div>
+              <button class="experience-button" data-target="experienceSection">
+                Experience
+              </button>
+            </div>
+
+            <div>
+              <button class="projects-button" data-target="projectsSection">
+                Projects
+              </button>
+            </div>
+          </div>
+          <div class="middle-row"><p class="name">Abdullah Islam</p></div>
+          <div class="bottom-row">
+            <div>
+              <button class="education-button" data-target="educationSection">
+                Education
+              </button>
+            </div>
+            <div>
+              <button class="skills-button" data-target="skillsSection">
+                Skills
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other sections -->
+
+    <!-- experience section -->
+    <div class="experience-section section" id="experienceSection">
+      <h2>Experience</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod,
+        nunc ut laoreet cursus, enim erat dictum urna, nec dictum velit enim eu
+        erat.
+      </p>
+    </div>
+
+    <!-- Projects section -->
+    <div class="projects-section section" id="projectsSection">
+      <h2>Projects</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod,
+        nunc ut laoreet cursus, enim erat dictum urna, nec dictum velit enim eu
+        erat.
+      </p>
+    </div>
+
+    <div class="education-section section" id="educationSection">
+      <h2>Projects</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod,
+        nunc ut laoreet cursus, enim erat dictum urna, nec dictum velit enim eu
+        erat.
+      </p>
+    </div>
+
+    <div class="skills-section section" id="skillsSection">
+      <h2>Projects</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod,
+        nunc ut laoreet cursus, enim erat dictum urna, nec dictum velit enim eu
+        erat.
+      </p>
+    </div>
+
+    <script>
+      const buttons = document.querySelectorAll(".button-grid button");
+      const sections = document.querySelectorAll(".section");
+      const workspace = document.getElementById("workspace");
+      const overviewSection = document.querySelector(".overview-section");
+
+      const arrowButton = document.getElementById("arrow_1");
+      const arrowButtonContainer = document.querySelector(".arrow-button");
+
+      const updateArrowButtonVisibility = () => {
+        if (overviewSection.classList.contains("active")) {
+          arrowButtonContainer.classList.remove("active");
+        } else {
+          arrowButtonContainer.classList.add("active");
+        }
+      };
+
+      const hideAllSections = () => {
+        sections.forEach((section) => section.classList.remove("active"));
+      };
+
+      const showSection = (targetId) => {
+        hideAllSections();
+        overviewSection.classList.remove("active");
+
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+      };
+
+      // Initial check
+      updateArrowButtonVisibility();
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const targetId = button.dataset.target; // cleaner than getAttribute
+          showSection(targetId);
+          updateArrowButtonVisibility();
+        });
+      });
+
+      arrowButton.addEventListener("click", () => {
+        overviewSection.classList.add("active");
+        hideAllSections();
+        updateArrowButtonVisibility();
+      });
+    </script>
+  </body>
+</html>
